@@ -1,20 +1,58 @@
-/* Theme pack A · editorial-mag — magazine-style destination guide.
- * L1 raw tokens ONLY here; components never import this file directly. */
+/* Theme pack A · editorial-mag — OMETEPE EDITION (L1 raw values).
+ *
+ * Visual grammar adapted from the "Yachtlux" reference template in
+ * templates/_reference-scrape/gallery/index.html: palette, type pairing,
+ * proportion and card rhythm only. No source HTML, CSS, copy, brand words,
+ * logos or photography from the reference are carried over.
+ *
+ * Text/background pairs are chosen for WCAG AA (4.5:1 body, 3:1 large/UI);
+ * fact status colours always appear with a text label. */
 
-/* Activated by data-theme on <html> (set from theme.config in BaseLayout). */
 html[data-theme='editorial-mag'] {
-  --c-bg: #fbf9f4;
-  --c-surface: #f1ede3;
-  --c-sunken: #e6e0d2;
-  --c-ink: #23201a;
-  --c-ink-muted: #6b6557;
-  --c-ink-inverse: #fbf9f4;
-  --c-accent: #9a3b26;
-  --c-accent-contrast: #fbf9f4;
-  --c-accent-soft: rgba(154, 59, 38, 0.12);
-  --c-border: #d9d1bf;
-  --c-focus: #b3700f;
-  --f-display: 'Iowan Old Style', Georgia, serif;
-  --f-body: 'Public Sans', system-ui, sans-serif;
-  --r-card: 4px;
+  color-scheme: light;
+
+  --c-bg: #f6f6f5;
+  --c-surface: #e7e7e7;
+  --c-sunken: #d6d6d6;
+  --c-dark: #050900;
+  --c-ink-on-dark: #ffffff;
+  --c-ink-on-dark-muted: #cfd3d8;
+
+  --c-ink: #0b1a2b;
+  --c-ink-muted: #4d5a66;
+  --c-ink-inverse: #ffffff;
+
+  --c-accent: #0d4f7a;
+  --c-accent-deep: #050900;
+  --c-accent-contrast: #ffffff;
+  --c-accent-soft: rgba(13, 79, 122, 0.10);
+  --c-plum: #050900;
+  --c-plum-soft: rgba(13, 79, 122, 0.10);
+  --c-gold: #0d4f7a;
+  --c-gold-bright: #cfd3d8;
+  --c-gold-soft: rgba(13, 79, 122, 0.10);
+
+  --c-border: #d2d6da;
+  --c-border-strong: #a7afb6;
+  --c-focus: #0d4f7a;
+
+  --c-status-verified: #23513c;
+  --c-status-verified-bg: #e6efe9;
+  --c-status-probable: #6a5316;
+  --c-status-probable-bg: #f3ecdc;
+  --c-status-conflicting: #842b24;
+  --c-status-conflicting-bg: #f5e4e1;
+
+  --f-display: 'Syne', Arial, sans-serif;
+  --f-body: 'Inter Tight', Arial, sans-serif;
+
+  --r-card: 10px;
+  --r-frame: 30px;
+  --sh-card: none;
+  --sh-lift: 0 12px 30px -22px rgba(20, 20, 20, 0.28);
+  --sh-plate: none;
+}
+
+html[data-theme='editorial-mag'] body {
+  background-image: none;
 }

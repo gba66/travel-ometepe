@@ -5,22 +5,68 @@
   "country": "Nicaragua",
   "summary": "Ometepe is a double-volcano island in Lake Nicaragua, protected as a UNESCO biosphere reserve: Maderas and Concepcion rise straight out of Central America's largest freshwater lake, with petroglyphs and fog forests between. This guide tracks what UNESCO and Nicaragua's tourism institute publish, check date included.",
   "answer_first": "Ometepe is an island in Lake Nicaragua formed by two volcanoes - Maderas (1,394 m) and Concepcion (1,610 m, still active) - joined by the Istian isthmus, and UNESCO has protected it as a biosphere reserve since its 2010 nomination. You reach it by ferry from San Jorge to Moyogalpa in roughly an hour, and the island's record runs deep: petroglyphs 1,700 years old, some 2,022 recorded ceramic relics, and fog forests that UNESCO ranks as the highest conservation value in Nicaragua.",
-  "hero_image": null,
+  "hero_image": {
+    "src": "/images/ometepe/ometepe-concepcion-1600.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Concepción volcano rising above Ometepe island in Lake Nicaragua",
+    "credit": "Claude Humbert",
+    "license": "CC BY 3.0",
+    "origin": "licensed",
+    "focal_point": "50% 50%"
+  },
   "coordinates": null,
   "at_a_glance": [
-    { "label": "UNESCO status", "value": "Biosphere Reserve (2010)", "as_of": "2027-01-01" },
-    { "label": "The volcanoes", "value": "Maderas 1,394 m / Concepcion 1,610 m" },
-    { "label": "Reserve surface", "value": "53,860 ha" },
-    { "label": "Petroglyphs", "value": "Date back 1,700 years" }
+    {
+      "label": "UNESCO status",
+      "value": "Biosphere Reserve (2010)",
+      "as_of": "2027-01-01"
+    },
+    {
+      "label": "The volcanoes",
+      "value": "Maderas 1,394 m / Concepcion 1,610 m"
+    },
+    {
+      "label": "Reserve surface",
+      "value": "53,860 ha"
+    },
+    {
+      "label": "Petroglyphs",
+      "value": "Date back 1,700 years"
+    }
   ],
   "quick_facts": [
-    { "key": "region", "value": "Rivas department, Lake Nicaragua (Cocibolca), south-western Nicaragua - an island rising from Central America's largest freshwater lake", "label": "Region" },
-    { "key": "gateway", "value": "Ferry from San Jorge (near Rivas) to Moyogalpa, about 60-70 minutes; the island airport opened in May 2014", "label": "Gateway" },
-    { "key": "currency", "value": "Nicaraguan cordoba (NIO, written C$)", "label": "Currency" },
-    { "key": "language", "value": "Spanish", "label": "Language" },
-    { "key": "area", "value": "53,860 ha per UNESCO key data, around 29,700 residents across two main municipalities: Moyogalpa and Altagracia", "label": "The island" }
+    {
+      "key": "region",
+      "value": "Rivas department, Lake Nicaragua (Cocibolca), south-western Nicaragua - an island rising from Central America's largest freshwater lake",
+      "label": "Region"
+    },
+    {
+      "key": "gateway",
+      "value": "Ferry from San Jorge (near Rivas) to Moyogalpa, about 60-70 minutes; the island airport opened in May 2014",
+      "label": "Gateway"
+    },
+    {
+      "key": "currency",
+      "value": "Nicaraguan cordoba (NIO, written C$)",
+      "label": "Currency"
+    },
+    {
+      "key": "language",
+      "value": "Spanish",
+      "label": "Language"
+    },
+    {
+      "key": "area",
+      "value": "53,860 ha per UNESCO key data, around 29,700 residents across two main municipalities: Moyogalpa and Altagracia",
+      "label": "The island"
+    }
   ],
-  "vibe": { "crowd_level": "moderate", "heat_or_rain_risk": "moderate", "pace": "slow" },
+  "vibe": {
+    "crowd_level": "moderate",
+    "heat_or_rain_risk": "moderate",
+    "pace": "slow"
+  },
   "skip_if": "Skip Ometepe if a fixed timetable is non-negotiable: every arrival and departure rides a ferry that shifts with weather, maintenance and Sundays. Skip it too if volcano hikes in heat and humidity, and roads that circle rather than cross, sound like work rather than a holiday.",
   "regions": [
     {

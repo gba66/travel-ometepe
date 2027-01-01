@@ -1,0 +1,36 @@
+/* Per-site visual grammar — adapted from the Yachtlux reference template. */
+/* Yachtlux grammar: abyssal lake blue, wide geometric display, silver rules. */
+.site-header__inner {
+  border-radius: 30px;
+  border: 1px solid rgba(231, 231, 231, 0.2);
+  background: rgba(5, 9, 0, 0.74);
+}
+.site-header__seal { border-radius: 4px; border-color: #b5b5b5; }
+.site-header__nav a[aria-current='page'] { color: #e7e7e7; }
+
+.hero--plate { height: clamp(520px, 88vh, 880px); margin-top: -14px; }
+.hero--plate .hero__figure::after {
+  background: linear-gradient(180deg, rgba(5, 14, 26, 0.28) 0%, rgba(5, 14, 26, 0.34) 45%, rgba(5, 9, 0, 0.88) 100%);
+}
+.hero--plate .hero__credit { border-radius: 30px; border-color: rgba(231, 231, 231, 0.28); }
+.hero--plate .hero__kicker { color: #b5b5b5; }
+.hero--plate h1 {
+  font-family: 'Syne', Arial, sans-serif;
+  font-size: clamp(3rem, 1.8rem + 5vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.0;
+}
+
+.region-card__media { padding: 12px; border-radius: 30px; background: #e7e7e7; }
+.region-card__media img { border-radius: 20px; }
+.region-card__media figcaption { border-radius: 30px; background: rgba(5, 9, 0, 0.72); border-color: rgba(231, 231, 231, 0.22); }
+.region-card__name { font-family: 'Syne', Arial, sans-serif; font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
+.home-collections__grid .card, .utility-widget, .logistics-note { border-radius: 10px; }
+.site-footer { background: #050900; }
+
+@media (max-width: 760px) {
+  .site-header__inner { border-radius: 0; background: rgba(5, 9, 0, 0.96); }
+  .region-card__media { border-radius: 14px; }
+  .region-card__media img { border-radius: 6px; }
+}
