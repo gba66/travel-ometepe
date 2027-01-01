@@ -26,7 +26,7 @@ export const theme: ThemeConfig = {
   overrides: {
     hero: 'editorial',
     cardStyle: 'a',
-    // Empty => archetype-driven order (lib/sections.ts). Fill to override per site.
-    sectionOrder: [],
+    // Glance facts are embedded in the Yachtlux-style voyage dossier.
+    sectionOrder: ['answer', 'quick-facts', 'destination', 'collections', 'featured', 'utility', 'stay', 'latest', 'subscribe'],
   },
 };

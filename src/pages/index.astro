@@ -26,10 +26,30 @@ import { getCollection } from 'astro:content';
 const sections = homeSections(theme.overrides.sectionOrder, site.archetype);
 
 const collections = [
-  { href: '/things-to-do/', label: 'Things to do' },
-  { href: '/where-to-stay/', label: 'Where to stay' },
-  { href: '/getting-here/', label: 'Getting here' },
-  { href: '/when-to-visit/', label: 'When to visit' },
+  {
+    href: '/things-to-do/',
+    label: 'Island things to do',
+    hint: 'Volcano trails, petroglyph sites, lake days and town plazas.',
+    index: '01',
+  },
+  {
+    href: '/where-to-stay/',
+    label: 'Choose a base',
+    hint: 'Moyogalpa, Altagracia, port-side stays and volcano lodges.',
+    index: '02',
+  },
+  {
+    href: '/getting-here/',
+    label: 'Ferry arrival plan',
+    hint: 'San Jorge crossings, road transfers and weather buffer time.',
+    index: '03',
+  },
+  {
+    href: '/when-to-visit/',
+    label: 'Timing and weather',
+    hint: 'Dry-season travel windows, heat and ferry-sensitive months.',
+    index: '04',
+  },
 ];
 
 const utility = destination.utility as {
@@ -39,11 +59,6 @@ const utility = destination.utility as {
 } | null;
 
 const latestGuides = await getCollection('guides', ({ data }) => !data.draft);
-
-const hero = theme.overrides.hero;
-const isEditorial = hero === 'editorial';
-const isCompact = hero === 'compact';
-const isIndex = hero === 'index';
 
 // Entity disambiguation: quick_facts double-written as the visible second-screen
 // <dl> AND as TouristDestination JSON-LD (additionalProperty / geo / containedInPlace).
@@ -78,7 +93,7 @@ const graph = [
 // it doubles as the og:image (hero/OG same-source rule).
 const heroImage = destination.hero_image;
 const focal = heroImage?.focal_point ?? '50% 50%';
-const heroPlate = Boolean(heroImage);
+const glanceItems = ((destination.at_a_glance ?? []) as { label: string; value: string }[]).slice(0, 4);
 const regions = (destination.regions ?? []) as { slug: string; name: string; summary: string }[];
 const regionImages: Record<string, { src: string; alt: string; width: number; height: number; credit: string; license: string; focal_point: string }> = {};
 ---
@@ -90,36 +105,77 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
   image={heroImage?.src ?? null}
   graph={graph}
 >
-  <section class:list={['hero', { 'hero--plate': heroPlate, 'hero--compact': isCompact && !heroPlate, 'hero--index': isIndex && !heroPlate, 'hero--editorial': isEditorial && !heroPlate }]}>
+  <section class="yx-hero yx-hero--sea" aria-label={`${destination.name} introduction`}>
     {heroImage && (
-      <figure class="hero__figure">
+      <div class="yx-hero__media">
         <img
-          class="hero__image"
           src={heroImage.src}
           alt={heroImage.alt || destination.name}
           width={heroImage.width}
           height={heroImage.height}
           fetchpriority="high"
-          style={`aspect-ratio: ${heroImage.width} / ${heroImage.height}; object-position: ${focal};`}
+          style={`object-position: ${focal};`}
         />
-        <figcaption class="hero__credit">{heroImage.credit} · {heroImage.license}</figcaption>
-      </figure>
+      </div>
     )}
-    <div class="hero__text">
-      <p class="hero__kicker">{destination.country}</p>
-      <h1>{destination.name || site.name}</h1>
-      {destination.summary && <p class="hero__summary">{destination.summary}</p>}
+    <div class="yx-hero__shade" aria-hidden="true" />
+    <div class="yx-hero__content">
+      <div class="yx-hero__copy">
+        <p class="yx-hero__kicker">Lake Nicaragua · UNESCO biosphere reserve</p>
+        <h1>Two volcanoes.<br />One lake.</h1>
+        <p class="yx-hero__summary">
+          Ferry into Moyogalpa, then shape the island around cloud-forest trails,
+          petroglyph villages, lake crossings and slow port-town evenings.
+        </p>
+        <div class="yx-hero__actions">
+          <a class="yx-text-link" href="/guides/">
+            Explore the guides
+            <span class="yx-long-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="yx-outline-pill" href="/getting-here/">Plan the crossing</a>
+        </div>
+      </div>
+
+      {glanceItems.length > 0 && (
+        <aside class="yx-dossier" aria-label="Ometepe at a glance">
+          <div class="yx-dossier__head">
+            <p>Island dossier</p>
+            <span>Checked 2027</span>
+          </div>
+          <dl class="yx-dossier__grid">
+            {glanceItems.map((item) => (
+              <div class="yx-dossier__item">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="/getting-here/">Arrival and ferry notes <span aria-hidden="true">↗</span></a>
+        </aside>
+      )}
     </div>
+    <a class="yx-scroll-cue" href="#yx-island-answer">
+      <span>Scroll to discover</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+    {heroImage && (
+      <p class="yx-hero__credit">Photo: {heroImage.credit} · {heroImage.license}</p>
+    )}
   </section>
 
   {sections.map((section) => {
-    if (section === 'answer') return <AnswerFirst text={destination.answer_first} />;
+    if (section === 'answer') return (
+      <div id="yx-island-answer" class="yx-answer-anchor">
+        <AnswerFirst text={destination.answer_first} />
+      </div>
+    );
     if (section === 'glance') return <AtAGlanceStrip capsules={(destination.at_a_glance as { label: string; value: string; as_of?: string }[]) ?? []} />;
     if (section === 'quick-facts') return <EntityQuickFacts facts={quickFacts} />;
     if (section === 'destination')
       return (
-        <section class="home-destination" aria-label="Destination">
-          <h2>About {destination.name}</h2>
+        <section class="home-destination yx-destination" aria-label="Destination">
+          <p class="yx-eyebrow">Two shores, one island</p>
+          <h2>Choose your Ometepe base</h2>
           <ul class="region-grid">
             {regions.map((r) => {
               const img = regionImages[r.slug];
@@ -143,6 +199,7 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
                     <div class="region-card__body">
                       <h3 class="region-card__name">{r.name}</h3>
                       <p class="region-card__summary">{r.summary}</p>
+                      <span class="yx-card-link">Open area guide <span aria-hidden="true">→</span></span>
                     </div>
                   </a>
                 </li>
@@ -153,11 +210,20 @@ const regionImages: Record<string, { src: string; alt: string; width: number; he
       );
     if (section === 'collections')
       return (
-        <section class="home-collections" aria-label="Plan your trip">
-          <h2>Plan your trip</h2>
-          <div class="home-collections__grid">
+        <section class="home-collections yx-routes" aria-label="Plan your trip">
+          <div class="yx-section-head">
+            <p class="yx-eyebrow">Plan the voyage</p>
+            <h2>Island routes</h2>
+            <span class="yx-ghost-title" aria-hidden="true">Routes</span>
+          </div>
+          <div class="yx-routes__grid">
             {collections.map((c) => (
-              <a class="card" href={c.href}>{c.label}</a>
+              <a class="yx-route" href={c.href}>
+                <span class="yx-route__index">{c.index}</span>
+                <h3>{c.label}</h3>
+                <p>{c.hint}</p>
+                <span class="yx-route__arrow" aria-hidden="true">→</span>
+              </a>
             ))}
           </div>
         </section>
