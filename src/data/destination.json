@@ -1,24 +1,38 @@
 {
-  "_note": "Destination overview. Fill per derived site; empty strings render placeholder blocks on the home page. `utility` powers the Destination Utility widget — leave null to hide. `hero_image` follows the IMAGE CONTRACT (see README): null renders a text hero; when present it is ALSO the og:image source (hero/OG same-source rule).",
-  "name": "",
-  "slug": "",
-  "country": "",
-  "summary": "",
-  "answer_first": "",
+  "_note": "Destination overview. All facts verified 2027-01-01 against two official domains: unesco.org (MAB World Network of Biosphere Reserves page) and intur.gob.ni (Nicaraguan Tourism Institute news, Expo 2026 + tag archive). Ferry times/fares exist only on a commercial local portal (moyogalpa.com, affiliate, updated 14 Dec 2026) - kept to FAQ prose, NOT facts; no official operator page found in 2 search rounds (stop-loss applied). Ometepe is a Biosphere Reserve, NOT a World Heritage Site - wording guarded. hero_image null = text hero.",
+  "name": "Ometepe",
+  "slug": "ometepe",
+  "country": "Nicaragua",
+  "summary": "Ometepe is a double-volcano island in Lake Nicaragua, protected as a UNESCO biosphere reserve: Maderas and Concepcion rise straight out of Central America's largest freshwater lake, with petroglyphs and fog forests between. This guide tracks what UNESCO and Nicaragua's tourism institute publish, check date included.",
+  "answer_first": "Ometepe is an island in Lake Nicaragua formed by two volcanoes - Maderas (1,394 m) and Concepcion (1,610 m, still active) - joined by the Istian isthmus, and UNESCO has protected it as a biosphere reserve since its 2010 nomination. You reach it by ferry from San Jorge to Moyogalpa in roughly an hour, and the island's record runs deep: petroglyphs 1,700 years old, some 2,022 recorded ceramic relics, and fog forests that UNESCO ranks as the highest conservation value in Nicaragua.",
   "hero_image": null,
   "coordinates": null,
-  "at_a_glance": [],
-  "quick_facts": [],
-  "vibe": null,
-  "skip_if": "",
-  "regions": [],
-  "utility": null,
-  "_shape": {
-    "hero_image": "{ src, width, height, focal_point, alt, credit, license, origin } — focal_point is an object-position string like '50% 35%'",
-    "coordinates": "{ lat, lng } | null",
-    "at_a_glance": "[{ label, value, as_of? }] — 3-4 hard-number capsules for the mobile decision strip; empty array hides the slot",
-    "quick_facts": "[{ key, label, value, lat?, lng? }] — entity-disambiguation block (second screen). key ∈ area|coordinates|region|gateway|timezone|currency|language|best_window; entries with empty value are not rendered; coordinates entries may carry numeric lat/lng for schema.org geo. Double-written into the home TouristDestination JSON-LD (additionalProperty/geo/containedInPlace)",
-    "vibe": "{ crowd_level: low|moderate|high, heat_or_rain_risk: low|moderate|high, pace: slow|balanced|packed } | null",
-    "skip_if": "editorial honesty slot: who this destination is NOT for — string, optional, never auto-generated"
-  }
+  "at_a_glance": [
+    { "label": "UNESCO status", "value": "Biosphere Reserve (2010)", "as_of": "2027-01-01" },
+    { "label": "The volcanoes", "value": "Maderas 1,394 m / Concepcion 1,610 m" },
+    { "label": "Reserve surface", "value": "53,860 ha" },
+    { "label": "Petroglyphs", "value": "Date back 1,700 years" }
+  ],
+  "quick_facts": [
+    { "key": "region", "value": "Rivas department, Lake Nicaragua (Cocibolca), south-western Nicaragua - an island rising from Central America's largest freshwater lake", "label": "Region" },
+    { "key": "gateway", "value": "Ferry from San Jorge (near Rivas) to Moyogalpa, about 60-70 minutes; the island airport opened in May 2014", "label": "Gateway" },
+    { "key": "currency", "value": "Nicaraguan cordoba (NIO, written C$)", "label": "Currency" },
+    { "key": "language", "value": "Spanish", "label": "Language" },
+    { "key": "area", "value": "53,860 ha per UNESCO key data, around 29,700 residents across two main municipalities: Moyogalpa and Altagracia", "label": "The island" }
+  ],
+  "vibe": { "crowd_level": "moderate", "heat_or_rain_risk": "moderate", "pace": "slow" },
+  "skip_if": "Skip Ometepe if a fixed timetable is non-negotiable: every arrival and departure rides a ferry that shifts with weather, maintenance and Sundays. Skip it too if volcano hikes in heat and humidity, and roads that circle rather than cross, sound like work rather than a holiday.",
+  "regions": [
+    {
+      "slug": "ometepe-west-port-towns",
+      "name": "Ometepe: the port towns",
+      "summary": "The two main municipalities UNESCO names - Moyogalpa, the ferry landing on the west, and Altagracia with its church of carved statues and its role as the September Expo host."
+    },
+    {
+      "slug": "ometepe-volcano-wild",
+      "name": "Ometepe: the volcano wild",
+      "summary": "The green massif itself: Maderas with its petroglyphs and cloud forest, still-active Concepcion, the Istian isthmus between them, and fog forests UNESCO ranks as Nicaragua's highest conservation value."
+    }
+  ],
+  "utility": null
 }

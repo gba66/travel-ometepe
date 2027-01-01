@@ -1,4 +1,41 @@
 {
-  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Empty `zones` hides the whole layer — no fake comparisons. Every zone carries a fact status + source (images, if any, follow the IMAGE CONTRACT).",
-  "zones": []
+  "_note": "Stay decision layer 1: compare zones BEFORE individual properties (distance, transport, tradeoffs). Zone claims kept to what the UNESCO page and INTUR news support (two main municipalities Moyogalpa and Altagracia; the volcano massif between them; ferry access at Moyogalpa). No individual properties listed - no merchant clues, no invented hotels.",
+  "zones": [
+    {
+      "id": "moyogalpa-port",
+      "name": "Moyogalpa, the ferry landing",
+      "summary": "The west-side port town where the San Jorge ferry arrives: first-night and last-night practicality within reach of the dock, with the island's tourist infrastructure concentrated around the port.",
+      "distance_to_center": "You are at the island's main entry point",
+      "transport": "On foot around the port; tuk-tuks and taxis for the rest of the island",
+      "best_for": "Short stays, ferry-timed itineraries and first-time visitors",
+      "tradeoffs": "Timetables rule the day: sailings shift with weather, maintenance and Sundays",
+      "status": "verified",
+      "source_url": "https://unesco.org/en/mab/ometepe-island",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "altagracia-east",
+      "name": "Altagracia, the culture side",
+      "summary": "The second of the two main municipalities: the church holding statues of totems and divinities, museums named by the mayor in INTUR's 2026 release, and the September Expo host role.",
+      "distance_to_center": "Across the island by road from Moyogalpa",
+      "transport": "Island bus or transfer; a booked driver beats waiting",
+      "best_for": "Travellers chasing archaeology, museums and the Expo in September",
+      "tradeoffs": "Farther from the ferry, and buses do not run to a tourist clock",
+      "status": "verified",
+      "source_url": "https://intur.gob.ni/2026/09/22/expo-ometepe-2026-tres-dias-de-naturaleza-cultura-y-turismo",
+      "checked_on": "2027-01-01"
+    },
+    {
+      "id": "volcano-flanks",
+      "name": "The volcano flanks",
+      "summary": "Stays spread along the green slopes between and around the volcanoes: petroglyph country on Maderas, the Istian isthmus, and fog forests with Nicaragua's highest conservation value.",
+      "distance_to_center": "A ride to either port town for the ferry",
+      "transport": "Scooter, bike or pre-booked transfer; roads circle rather than cross",
+      "best_for": "Hikers, birders and slow travellers choosing rooms for the landscape",
+      "tradeoffs": "Every ferry connection means a planned ride back to the port",
+      "status": "verified",
+      "source_url": "https://unesco.org/en/mab/ometepe-island",
+      "checked_on": "2027-01-01"
+    }
+  ]
 }
